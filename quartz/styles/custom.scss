@@ -1,3 +1,29 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+.page[data-frame="default"] {
+  --file-line-width: 80rem;
+  max-width: 112rem;
+
+  @media all and ($desktop) {
+    & > #quartz-body {
+      grid-template-columns: clamp(14rem, 16vw, 18rem) minmax(0, 1fr) clamp(13rem, 15vw, 17rem);
+    }
+  }
+
+  @media all and ($tablet) {
+    & > #quartz-body {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+
+  article {
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+
+  article iframe[srcdoc] {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+}
