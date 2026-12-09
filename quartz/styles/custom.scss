@@ -20,10 +20,121 @@
     font-size: 1.125rem;
     line-height: 1.75;
   }
+}
 
-  article iframe[srcdoc] {
+.motion-flow {
+  container-type: inline-size;
+  margin: 1.5rem 0;
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--lightgray);
+    border-top: 3px solid var(--secondary);
+    border-radius: 0.4rem;
+    background: var(--light);
+  }
+  li strong,
+  li span {
     display: block;
-    box-sizing: border-box;
-    max-width: 100%;
+  }
+  li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    left: 100%;
+    width: 1.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary);
+    text-align: center;
+  }
+  figcaption {
+    color: var(--darkgray);
+    text-align: start;
+  }
+  @container (max-width: 46rem) {
+    ol {
+      grid-template-columns: 1fr;
+    }
+    li:not(:last-child)::after {
+      content: "↓";
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      line-height: 1.6rem;
+    }
+  }
+}
+
+.motion-lab {
+  .motion-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: 1rem;
+  }
+  .motion-controls > div {
+    display: grid;
+    align-content: start;
+    padding: 0.8rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 0.4rem;
+  }
+  output,
+  .motion-readout {
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    margin: 0.5rem 0;
+    accent-color: var(--secondary);
+  }
+  .motion-result {
+    border-inline-start: 0.25rem solid #218160;
+    padding-inline-start: 0.8rem;
+  }
+  .motion-result[data-overflow="true"] {
+    border-color: #c25b30;
+  }
+  .motion-actions,
+  .motion-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+  }
+  .motion-actions {
+    margin: 1rem 0;
+  }
+  button {
+    font: inherit;
+    height: auto;
+    padding: 0.35rem 0.7rem;
+    cursor: pointer;
+  }
+  .motion-scope {
+    background: #172235;
+    color: #e2e8f0;
+    padding: 0.8rem;
+    border-radius: 0.45rem;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0.6rem 0;
+  }
+  .motion-legend span:nth-child(2) {
+    color: #38bdf8;
+  }
+  .motion-legend span:nth-child(3) {
+    color: #2dd4bf;
+  }
+  .motion-legend span:nth-child(4) {
+    color: #fbbf24;
   }
 }
